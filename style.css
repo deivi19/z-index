@@ -1,0 +1,163 @@
+/* Configuración General y Fuentes del Sistema Modernas */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    background-color: #cbd4db;
+}
+
+/* 1. NAVBAR SUPERIOR */
+.navbar {
+    background-color: #1b7ea5; /* Color azul exacto de la barra */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 30px;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.menu-hamburguesa {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5px;
+    cursor: pointer;
+}
+
+.menu-hamburguesa span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: #ffffff;
+}
+
+/* 2. CIELO AZUL (HERO) */
+.seccion-cielo {
+    background-color: #2ca1c8; /* Tonalidad exacta del cielo */
+    height: 36vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+}
+
+.contenido-texto h1 {
+    font-size: 2.4rem;
+    font-weight: 300; /* Más delgado, estilo tipografía de la foto */
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.contenido-texto p {
+    font-size: 0.95rem;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+/* Ubicación e inclinación de las nubes */
+.nube {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.28);
+    font-size: 2.2rem;
+    user-select: none;
+}
+.n-1 { top: 22%; left: 14%; font-size: 2.5rem; }
+.n-2 { top: 58%; left: 32%; }
+.n-3 { top: 28%; right: 26%; font-size: 2.8rem; }
+.n-4 { top: 52%; right: 10%; }
+
+
+/* ===================================================
+   3. ARQUITECTURA DE CAPAS (Z-INDEX)
+   =================================================== */
+.seccion-carretera {
+    position: relative;
+    flex: 1;
+    min-height: 54vh;
+    width: 100%;
+}
+
+/* Capa 1: Fondo gris oscuro en los laterales */
+.capa-lateral {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #cbd4db; 
+    z-index: 1;
+}
+
+/* Capa 2: La carretera gris clara en forma de perspectiva cónica */
+.capa-camino {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #e2e7eb; 
+    
+    /* Coordenadas precisas para que la carretera se cierre arriba y abra abajo */
+    clip-path: polygon(33% 0%, 67% 0%, 100% 100%, 0% 100%);
+    
+    z-index: 2;
+}
+
+/* Capa 3: El contenido interactivo que va al frente */
+.capa-contenido {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    z-index: 3; /* Evita que el clip-path de abajo corte los textos */
+}
+
+/* ELEMENTOS DEL HORIZONTE */
+.caja-horizonte-coche {
+    background-color: rgba(255, 255, 255, 0.15); /* Sutil recuadro translúcido */
+    padding: 6px 12px;
+    border-radius: 4px;
+    margin-top: -32px; /* Lo asienta justo en la línea divisoria del cielo y suelo */
+    margin-bottom: 12px;
+}
+
+.icono-coche {
+    width: 32px;
+    height: auto;
+    display: block;
+    filter: invert(36%) sepia(50%) saturate(300%) hue-rotate(180deg); /* Color azul/grisáceo plano */
+}
+
+.bloque-info {
+    max-width: 520px;
+    text-align: center;
+    color: #384252;
+    padding: 0 20px;
+}
+
+.bloque-info h2 {
+    font-size: 2.1rem;
+    font-weight: 400;
+    margin-bottom: 10px;}

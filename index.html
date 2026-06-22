@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo de z-index con CSS Externo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+    <div class="contenedor-flotante">
+        <h3>Ventana Emergente</h3>
+        <p>Tengo un z-index más alto, por eso floto por encima del contenido.</p>
+    </div>
+<br><br><br><br><br><br><br><br><br><br>
+
+
+<div class="baraja">
+        <div class="carta">
+            <div class="marca-panini">COL</div>
+            <div class="foto-jugador"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/James_Rodr%C3%ADguez_2018.jpg/300px-James_Rodr%C3%ADguez_2018.jpg" alt="James"></div>
+            <div class="info-jugador"><div class="nombre">JAMES R.</div><div class="posicion">Mediocampista</div></div>
+            <div class="numero-dorsal">10</div>
+        </div>
+
+        <div class="carta">
+            <div class="marca-panini">COL</div>
+            <div class="foto-jugador"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Luis_D%C3%ADaz_2022.jpg/300px-Luis_D%C3%ADaz_2022.jpg" alt="Lucho"></div>
+            <div class="info-jugador"><div class="nombre">LUIS DÍAZ</div><div class="posicion">Extremo</div></div>
+            <div class="numero-dorsal">7</div>
+        </div>
+
+        <div class="carta">
+            <div class="marca-panini">COL</div>
+            <div class="foto-jugador"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Camilo_Vargas_2024.jpg/300px-Camilo_Vargas_2024.jpg" alt="Vargas"></div>
+            <div class="info-jugador"><div class="nombre">C. VARGAS</div><div class="posicion">Arquero</div></div>
+            <div class="numero-dorsal">12</div>
+        </div>
+
+        <div class="carta">
+            <div class="marca-panini">COL</div>
+            <div class="foto-jugador"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Daniel_Mu%C3%B1oz_2024.jpg/300px-Daniel_Mu%C3%B1oz_2024.jpg" alt="Muñoz"></div>
+            <div class="info-jugador"><div class="nombre">D. MUÑOZ</div><div class="posicion">Lateral</div></div>
+            <div class="numero-dorsal">21</div>
+        </div>
+
+        <div class="carta">
+            <div class="marca-panini">COL</div>
+            <div class="foto-jugador"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Jefferson_Lerma_2024.jpg/300px-Jefferson_Lerma_2024.jpg" alt="Lerma"></div>
+            <div class="info-jugador"><div class="nombre">J. LERMA</div><div class="posicion">Volante</div></div>
+            <div class="numero-dorsal">5</div>
+        </div>
+    </div>
+
+<br>
+    <h1>Galería de Transformaciones CSS</h1>
+
+    <div class="contenedor-galeria">
+        
+        <div class="cuadro-padre">
+            <div class="cuadro cuadro-rotate">ROTATE</div>
+        </div>
+
+        <div class="cuadro-padre">
+            <div class="cuadro cuadro-scale">SCALE</div>
+        </div>
+
+        <div class="cuadro-padre">
+            <div class="cuadro cuadro-skew">SKEW</div>
+        </div>
+
+        <div class="cuadro-padre">
+            <div class="cuadro cuadro-matrix">MATRIX</div>
+        </div>
+
+    </div>
+
+    <h1>Efectos de mix-blend-mode en CSS</h1>
+    
+    <div class="galeria-blend">
+
+        <div class="contenedor-tarjeta">
+            <div class="capa-fondo">
+                <img src="paisaje.jpg" alt="Imagen" class="blend-normal">
+            </div>
+            <p class="etiqueta">normal</p>
+        </div>
+
+        <div class="contenedor-tarjeta">
+            <div class="capa-fondo">
+                <img src="paisaje.jpg" alt="Imagen" class="blend-multiply">
+            </div>
+            <p class="etiqueta">multiply</p>
+        </div>
+
+        <div class="contenedor-tarjeta">
+            <div class="capa-fondo">
+                <img src="paisaje.jpg" alt="Imagen" class="blend-screen">
+            </div>
+            <p class="etiqueta">screen</p>
+        </div>
+
+        <div class="contenedor-tarjeta">
+            <div class="capa-fondo">
+                <img src="paisaje.jpg" alt="Imagen" class="blend-overlay">
+            </div>
+            <p class="etiqueta">overlay</p>
+        </div>
+
+        <div class="contenedor-tarjeta">
+            <div class="capa-fondo">
+                <img src="paisaje.jpg" alt="Imagen" class="blend-darken">
+            </div>
+            <p class="etiqueta">darken</p>
+        </div>
+
+        <div class="contenedor-tarjeta">
+            <div class="capa-fondo">
+                <img src="paisaje.jpg" alt="Imagen" class="blend-lighten">
+            </div>
+            <p class="etiqueta">lighten</p>
+        </div>
+
+        <div class="contenedor-tarjeta">
+            <div class="capa-fondo">
+                <img src="paisaje.jpg" alt="Imagen" class="blend-color-dodge">
+            </div>
+            <p class="etiqueta">color-dodge</p>
+        </div>
+
+        <div class="contenedor-tarjeta">
+            <div class="capa-fondo">
+                <img src="paisaje.jpg" alt="Imagen" class="blend-saturation">
+            </div>
+            <p class="etiqueta">saturation</p>
+        </div>
+
+        <div class="contenedor-tarjeta">
+            <div class="capa-fondo">
+                <img src="paisaje.jpg" alt="Imagen" class="blend-color">
+            </div>
+            <p class="etiqueta">color</p>
+        </div>
+
+        <div class="contenedor-tarjeta">
+            <div class="capa-fondo">
+                <img src="paisaje.jpg" alt="Imagen" class="blend-luminosity">
+            </div>
+            <p class="etiqueta">luminosity</p>
+        </div>
+
+        <div class="contenedor-tarjeta">
+    <div class="capa-fondo">
+        <img src="paisaje.jpg" alt="Imagen" class="blend-luminosity">
+        
+        <h2 class="texto-luminosity">LUMEN</h2>
+    </div>
+    <p class="etiqueta">luminosity (Imagen + Texto)</p>
+</div>
+    </div>
+    <br>
+    <div class="galeria-blend">
+
+        <div class="contenedor-tarjeta-grande">
+            <div class="capa-fondo tarjeta-transform">
+                <h2>Efecto 1</h2>
+                <p>Usa transform: translateY()</p>
+            </div>
+            <p class="etiqueta">transform: translateY(-20px);</p>
+        </div>
+
+        <div class="contenedor-tarjeta-grande">
+            <div class="capa-fondo tarjeta-translate">
+                <h2>Efecto 2</h2>
+                <p>Usa propiedad translate</p>
+            </div>
+            <p class="etiqueta">translate: 0 -30px;</p>
+        </div>
+
+    </div>
+    
+    
+</body>
+</html>

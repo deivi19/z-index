@@ -1,0 +1,435 @@
+/* Estilos generales para el cuerpo */
+body {
+    font-family: Arial, sans-serif;
+    padding: 30px;
+    background-color: #f4f4f9;
+}
+
+/* 2. CONTENEDOR SUPERIOR */
+.contenedor-flotante {
+    position: absolute; /* Se despega del flujo normal y flota */
+    top: 60px;
+    left: 120px;
+    z-index: 99;        /* Capa alta: al ser 99 > 1, se superpone */
+    
+    /* Diseño visual */
+    background-color: #007bff;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 6px;
+    width: 280px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.baraja {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Estilo base de la carta */
+.carta {
+    width: 170px;
+    height: 240px;
+    background-color: #ffffff;
+    border: 6px solid #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.carta:hover {
+    transform: translateY(-10px) scale(1.05);
+}
+
+/* Marca "COL" estilo álbum */
+.marca-panini {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-color: #003893; /* Azul */
+    color: #fcd116;           /* Amarillo */
+    padding: 3px 10px;
+    font-size: 0.65rem;
+    font-weight: 900;
+    z-index: 2;
+}
+
+/* Contenedor de la imagen */
+.foto-jugador {
+    height: 160px;
+    background-color: #eee;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.foto-jugador img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Esto asegura que la imagen llene el espacio sin deformarse */
+}
+
+/* Info del jugador */
+.info-jugador {
+    padding: 8px;
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.nombre {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #222;
+}
+
+.posicion {
+    font-size: 0.6rem;
+    color: #888;
+    margin-top: 2px;
+}
+
+/* Dorsal */
+.numero-dorsal {
+    position: absolute;
+    bottom: 5px;
+    right: 8px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #ce1126; /* Rojo */
+}
+
+/* Efecto de brillo de sobre coleccionable */
+.carta::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+h1 {
+    margin-bottom: 60px;
+    color: #4ea8de;
+}
+
+/* Contenedor de la cuadrícula */
+.contenedor-galeria {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* El 'marco' invisible para que los cuadros no pisen a otros al transformarse */
+.cuadro-padre {
+    width: 150px;
+    height: 150px;
+    border: 2px dashed #444; /* Línea guía para ver el estado original */
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Estilo base para todos los cuadros */
+.cuadro {
+    width: 150px;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: white;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    transition: transform 0.5s ease, background-color 0.3s; /* Animación suave */
+}
+
+/* ===================================================
+   APLICACIÓN DE LAS TRANSFORMACIONES (Efecto al pasar el mouse)
+   =================================================== */
+
+/* 1. ROTATE (Rotación en grados) */
+.cuadro-rotate {
+    background-color: #ff4757;
+}
+.cuadro-rotate:hover {
+    /* Gira 45 grados a la derecha */
+    transform: rotate(45deg);
+    background-color: #ff6b81;
+}
+
+/* 2. SCALE (Escala / Multiplicador de tamaño) */
+.cuadro-scale {
+    background-color: #2ed573;
+}
+.cuadro-scale:hover {
+    /* 1.3 veces su tamaño original (X e Y) */
+    transform: scale(1.3);
+    background-color: #7bed9f;
+}
+
+/* 3. SKEW (Sesgado / Inclinación de ejes) */
+.cuadro-skew {
+    background-color: #ffa502;
+}
+.cuadro-skew:hover {
+    /* Inclina 20 grados en el eje X y 10 en el eje Y */
+    transform: skew(20deg, 10deg);
+    background-color: #eccc68;
+}
+
+/* 4. MATRIX (Combinación matemática de todo) */
+.cuadro-matrix {
+    background-color: #1e90ff;
+}
+.cuadro-matrix:hover {
+    /* La sintaxis es: matrix(scaleX, skewY, skewX, scaleY, translateX, translateY) */
+    /* Este ejemplo escala, inclina y desplaza al mismo tiempo usando una sola línea */
+    transform: matrix(1, 0.3, -0.5, 1, 10, 10);
+    background-color: #70a1ff;
+}
+
+
+
+.galeria-blend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* El contenedor independiente de cada tarjeta */
+.contenedor-tarjeta {
+    background-color: #1e1e22;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    width: 300px;
+}
+
+/* El contenedor de fondo CON EL COLOR QUE SE MEZCLARÁ (Clave para el efecto) */
+.capa-fondo {
+    width: 100%;
+    height: 200px;
+    border-radius: 8px;
+    overflow: hidden;
+    /* Usamos un degradado de naranja a azul para ver cómo reacciona cada modo */
+    background: linear-gradient(135deg, #ff9f43, #0abde3); 
+}
+
+/* Ajuste general de las imágenes */
+img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Texto indicador abajo de cada cuadro */
+.etiqueta {
+    margin-top: 12px;
+    margin-bottom: 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.1rem;
+    color: #00d2d3;
+    font-weight: bold;
+}
+
+/* ===================================================
+   APLICACIÓN DE LOS MODOS DE FUSIÓN (mix-blend-mode)
+   =================================================== */
+
+.blend-normal {
+    mix-blend-mode: normal; /* No se mezcla, se ve la foto tal cual */
+}
+
+.blend-multiply {
+    mix-blend-mode: multiply; /* Multiplica los colores. Ideal para oscurecer y simular sombras */
+}
+
+.blend-screen {
+    mix-blend-mode: screen; /* Invierte, multiplica e invierte de nuevo. Ideal para aclarar */
+}
+
+.blend-overlay {
+    mix-blend-mode: overlay; /* Combina multiply y screen. Multiplica áreas oscuras y aclara las claras */
+}
+
+.blend-darken {
+    mix-blend-mode: darken; /* Mantiene los píxeles más oscuros entre la foto y el fondo */
+}
+
+.blend-lighten {
+    mix-blend-mode: lighten; /* Mantiene los píxeles más claros entre la foto y el fondo */
+}
+
+.blend-color-dodge {
+    mix-blend-mode: color-dodge; /* Aclara el color de fondo para reflejar la imagen (efecto brillante) */
+}
+
+.blend-saturation {
+    mix-blend-mode: saturation; /* Aplica la saturación de la imagen al tono del fondo */
+}
+
+.blend-color {
+    mix-blend-mode: color; /* Aplica el color (tono y saturación) de la imagen pero mantiene la luminosidad del fondo */
+}
+
+.blend-luminosity {
+    mix-blend-mode: luminosity; /* Aplica la luminosidad de la imagen pero adopta los colores del fondo */
+}
+
+
+/* Tu contenedor de tarjeta base */
+.contenedor-tarjeta {
+    background-color: #1e1e22;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    width: 300px;
+}
+
+/* Tu capa de fondo (la que tiene los colores o el degradado) */
+.capa-fondo {
+    position: relative; /* Clave para poder centrar el texto encima */
+    width: 100%;
+    height: 200px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff9f43, #0abde3); /* Tu degradado de fondo */
+    
+    /* Centramos el texto vertical y horizontalmente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Tu imagen original */
+.blend-luminosity {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    mix-blend-mode: luminosity; /* Aplica luminosidad de la foto al fondo */
+}
+
+/* ===================================================
+   NUEVO: EL TEXTO CON LUMINOSIDAD
+   =================================================== */
+.texto-luminosity {
+    position: absolute; /* Flota por encima de la imagen */
+    margin: 0;
+    font-family: 'Arial Black', Impact, sans-serif;
+    font-size: 3.5rem;
+    letter-spacing: -2px;
+    
+    /* El color gris claro u oscuro define qué tanta luz aporta el texto.
+       Un gris claro (#e0e0e0) hace que los colores del fondo brillen a través de él. */
+    color: #e0e0e0; 
+    
+    /* Fusiona el texto con el degradado de fondo */
+    mix-blend-mode: luminosity; 
+    
+    pointer-events: none; /* Hace que el texto sea transparente al hacer clic */
+}
+
+/* Tu etiqueta de texto inferior */
+.etiqueta {
+    text-align: center;
+    margin-top: 12px;
+    margin-bottom: 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.1rem;
+    color: #00d2d3;
+    font-weight: bold;
+}
+
+.galeria-blend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+/* Tarjeta contenedora base */
+.contenedor-tarjeta-grande {
+    background-color: #1e1e22;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    width: 350px;
+}
+
+/* Capa interna con diseño */
+.capa-fondo {
+    width: 100%;
+    height: 250px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    cursor: pointer;
+    /* Transición suave para que el movimiento se note fluido */
+    transition: transform 0.4s ease, translate 0.4s ease, rotate 0.4s ease; 
+}
+
+/* Estilos de color para diferenciarlas */
+.tarjeta-transform {
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+}
+
+.tarjeta-translate {
+    background: linear-gradient(135deg, #00cec9, #81ecec);
+    color: #2d3436;
+}
+
+/* ===================================================
+   MÉTODOS DE MOVIMIENTO (Al pasar el mouse)
+   =================================================== */
+
+/* EJEMPLO 1: El método tradicional con 'transform' */
+.tarjeta-transform:hover {
+    /* Mueve la tarjeta 25 píxeles hacia arriba en el eje Y */
+    transform: translateY(-25px);
+}
+
+/* EJEMPLO 2: El método moderno con la propiedad independiente 'translate' */
+.tarjeta-translate:hover {
+    /* Sintaxis: translate(ejeX, ejeY). Mueve 0 en X y -25px hacia arriba en Y */
+    translate: 0 -25px;
+    
+    /* Ventaja brutal: Puedes meter rotación y escala independientes 
+       sin romper el movimiento anterior ni reescribir todo */
+    rotate: 3deg;
+}
+
+/* Etiqueta de texto inferior */
+.etiqueta {
+    text-align: center;
+    margin-top: 15px;
+    margin-bottom: 0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1rem;
+    color: #00d2d3;
+    font-weight: bold;
+}
