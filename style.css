@@ -1,126 +1,127 @@
-/* Configuración General y Fuentes del Sistema Modernas */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
-
 body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
-    background-color: #cbd4db;
+    background-color: #e8eaeb; /* Fondo base claro */
 }
 
-/* 1. NAVBAR SUPERIOR */
+/* =========================================
+   1. NAVBAR SUPERIOR
+   ========================================= */
 .navbar {
-    background-color: #1b7ea5; /* Color azul exacto de la barra */
+    background-color: #2b8ba8; /* Azul verdoso de la imagen */
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 14px 30px;
+    padding: 10px 25px;
     position: relative;
     z-index: 10;
 }
 
 .logo {
     color: #ffffff;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
 }
 
 .menu-hamburguesa {
     display: flex;
     flex-direction: column;
-    gap: 3.5px;
+    gap: 4px;
     cursor: pointer;
 }
 
 .menu-hamburguesa span {
     display: block;
-    width: 18px;
+    width: 20px;
     height: 2px;
-    background-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.8);
 }
 
-/* 2. CIELO AZUL (HERO) */
+/* =========================================
+   2. CIELO AZUL (HERO)
+   ========================================= */
 .seccion-cielo {
-    background-color: #2ca1c8; /* Tonalidad exacta del cielo */
-    height: 36vh;
+    background-color: #37a7cd; /* Azul claro vibrante */
+    height: 42vh; /* Proporción exacta en la pantalla */
     position: relative;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    color: #ffffff;
+    color: #2b323b;
+
+    overflow: hidden;
 }
 
-.contenido-texto h1 {
-    font-size: 2.4rem;
-    font-weight: 300; /* Más delgado, estilo tipografía de la foto */
-    margin-bottom: 6px;
-    letter-spacing: 0.5px;
+.contenido-texto-cielo {
+    z-index: 2;
+    margin-top: 20px;
 }
 
-.contenido-texto p {
-    font-size: 0.95rem;
-    font-weight: 300;
-    opacity: 0.9;
+.contenido-texto-cielo h1 {
+    font-size: 1.8rem;
+    font-weight: 400;
+    margin-bottom: 5px;
 }
 
-/* Ubicación e inclinación de las nubes */
+.contenido-texto-cielo p {
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+/* Nubes blancas y planas */
 .nube {
     position: absolute;
-    color: rgba(255, 255, 255, 0.28);
-    font-size: 2.2rem;
+    color: #ffffff;
+    font-size: 2rem;
+    opacity: 0.9;
     user-select: none;
 }
-.n-1 { top: 22%; left: 14%; font-size: 2.5rem; }
-.n-2 { top: 58%; left: 32%; }
-.n-3 { top: 28%; right: 26%; font-size: 2.8rem; }
-.n-4 { top: 52%; right: 10%; }
+.n-1 { top: 25%; left: 22%; font-size: 1.5rem; }
+.n-2 { top: 55%; left: 35%; font-size: 2.2rem; }
+.n-3 { top: 15%; right: 30%; font-size: 1.8rem; }
+.n-4 { top: 40%; right: 15%; font-size: 2.5rem; }
+.n-5 { top: 70%; left: 10%; font-size: 1.8rem; } /* Nube extra de la foto */
 
-
-/* ===================================================
-   3. ARQUITECTURA DE CAPAS (Z-INDEX)
-   =================================================== */
+/* =========================================
+   3. ARQUITECTURA DE CAPAS Y PERSPECTIVA
+   ========================================= */
 .seccion-carretera {
     position: relative;
     flex: 1;
-    min-height: 54vh;
+    min-height: 5vh;
     width: 100%;
 }
 
-/* Capa 1: Fondo gris oscuro en los laterales */
+/* CAPA 1: Laterales (Blanco/Gris muy claro) */
 .capa-lateral {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: #cbd4db; 
+    background-color: #edf0f2; 
     z-index: 1;
 }
 
-/* Capa 2: La carretera gris clara en forma de perspectiva cónica */
+/* CAPA 2: Carretera (Triángulo más oscuro) */
 .capa-camino {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: #e2e7eb; 
-    
-    /* Coordenadas precisas para que la carretera se cierre arriba y abra abajo */
-    clip-path: polygon(33% 0%, 67% 0%, 100% 100%, 0% 100%);
-    
+    background-color: #c9ced4; /* Gris azulado de la perspectiva */
+    /* El recorte exacto: Converge angosto arriba y se abre a las esquinas abajo */
+    clip-path: polygon(42% 0%, 58% 0%, 95% 100%, 5% 100%);
     z-index: 2;
 }
 
-/* Capa 3: El contenido interactivo que va al frente */
+/* CAPA 3: Contenido sobre la carretera */
 .capa-contenido {
     position: absolute;
     top: 0;
@@ -130,34 +131,132 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-top: 20px;
-    z-index: 3; /* Evita que el clip-path de abajo corte los textos */
+    z-index: 3;
 }
 
-/* ELEMENTOS DEL HORIZONTE */
-.caja-horizonte-coche {
-    background-color: rgba(255, 255, 255, 0.15); /* Sutil recuadro translúcido */
-    padding: 6px 12px;
-    border-radius: 4px;
-    margin-top: -32px; /* Lo asienta justo en la línea divisoria del cielo y suelo */
-    margin-bottom: 12px;
+/* COCHE EN EL HORIZONTE */
+.contenedor-coche {
+    margin-top: -65px; /* Sube la imagen para que muerda la línea del cielo */
+    margin-bottom: -10px;
 }
 
 .icono-coche {
-    width: 32px;
+    width: 200px;
     height: auto;
-    display: block;
-    filter: invert(36%) sepia(50%) saturate(300%) hue-rotate(180deg); /* Color azul/grisáceo plano */
 }
 
+/* TEXTOS CENTRALES */
 .bloque-info {
-    max-width: 520px;
+    max-width: 550px;
     text-align: center;
-    color: #384252;
-    padding: 0 20px;
+    padding: 0 15px;
 }
 
 .bloque-info h2 {
-    font-size: 2.1rem;
-    font-weight: 400;
-    margin-bottom: 10px;}
+    font-size: 1.6rem;
+    color: #2b323b;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.subtitulo {
+    font-size: 0.75rem;
+    color: #4b6cb7; /* Texto azulado sutil */
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.descripcion {
+    font-size: 0.7rem;
+    line-height: 1.4;
+    color: #555b63;
+    text-align: justify; /* Textos justificados en bloque según la foto */
+    text-align-last: center;
+}
+
+/* EQUIPO Y AVATARES */
+.area-equipo {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 85%; /* Se alinea casi con los bordes de la carretera */
+    margin-top: auto;
+    padding-bottom: 40px;
+}
+
+.tarjeta-dev {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+}
+
+/* Construcción del icono gris oscuro del usuario */
+.avatar-completo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.cabeza {
+    width: 20px;
+    height: 20px;
+    background-color: #5d636b;
+    border-radius: 50%;
+    margin-bottom: 2px;
+}
+
+.cuerpo {
+    width: 38px;
+    height: 18px;
+    background-color: #5d636b;
+    border-radius: 20px 20px 0 0;
+}
+
+.tarjeta-dev h3 {
+    font-size: 0.75rem;
+    color: #222;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.tarjeta-dev p {
+    font-size: 0.65rem;
+    color: #666;
+}
+
+/* EL PLIEGUE O SOMBRA DE LA PANTALLA (Mitad izquierda y derecha) */
+.linea-pliegue {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%; /* Cubre la mitad derecha */
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.05); /* Aclara ligeramente el lado derecho */
+    border-left: 1px solid rgba(0,0,0,0.03); /* Línea divisoria muy suave */
+    pointer-events: none;
+    z-index: 4;
+}
+
+.capa-enfocada {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.45); /* Fondo blanco traslúcido */
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 10px;
+    backdrop-filter: blur(2px); /* Efecto de desenfoque de cristal */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Sombra suave para despegarlo */
+}
+
+/* Ajuste para que el texto justificado se vea mejor con la capa */
+.descripcion {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: #444;
+    text-align: justify;
+    padding: 5px 0;
+}
